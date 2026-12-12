@@ -1,13 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-    <title>Document</title>
+    <title>Final Project</title>
 </head>
+
 <body>
-    
+
+    <nav>
+        <a href="https://brightspace.uvm.edu">Brightspace</a>
+        <a href="https://calendar.google.com">Calendar</a>
+
+    </nav>
+
+    <div class="todo">
+
+
+        <header>
+            <h1 id="greeting">Welcome, Stranger!</h1>
+        </header>
+
+        <script>
+            // Prompt user for name. If name is already saved, welcome the user back, otherwise greet new user.
+            const name = prompt("Please Enter Your Name: ");
+            const savedName = localStorage.getItem("username")
+
+            if (savedName === name) {
+                document.getElementById("greeting").innerText = ("Welcome back, " + name);
+            }
+            else {
+                document.getElementById("greeting").innerText = ("Welcome, " + name);
+            }
+
+            // Save name to localStorage
+            localStorage.setItem("username", name);
+
+
+        </script>
+
+        <section>
+            <h3>To-Do:</h3>
+            <input type="checkbox" id="task1" name="task1" value="task1" class="checkbox">
+            <label for="task1" id="label1"> Click <button onclick="addTask('label1')">Here</button> To Add A
+                Task</label><br>
+            <input type="checkbox" id="task2" name="task2" value="task2" class="checkbox">
+            <label for="task2" id="label2"> Click <button onclick="addTask('label2')">Here</button> To Add A
+                Task</label><br>
+            <input type="checkbox" id="task3" name="task3" value="task3" class="checkbox">
+            <label for="task3" id="label3"> Click <button onclick="addTask('label3')">Here</button> To Add A
+                Task</label><br> <br>
+
+            <button type="button" onclick="window.location.reload();">Clear List</button>
+
+        </section>
+
+        <script>
+            // alters text of task to a custom input
+            function addTask(label) {
+                const task = prompt("Enter A Task: ")
+                document.getElementById(label).innerText = task;
+            }
+
+            const checkbox = document.getElementById("task1");
+
+            checkbox.addEventListener('change', () => {
+                localStorage.setItem
+
+            });
+        </script>
+
+    </div>
+
+    <article>
+        <h3>Study With a Timer</h3>
+
+        <label for="timerSelection">Timer:</label>
+        <!-- Input must be numbers -->
+        <input type="number" step="1" id="timerSelection" name="timerSelection" required>
+
+        <button type="submit" onclick=startTimer()>Start Timer</button> <br> <br>
+
+        <div id="timer">00:00</div>
+
+        <script>
+
+
+
+            function startTimer() {
+                // Get user input of amount of minutes
+                const time = document.getElementById("timerSelection").value;
+        
+                // Multiple minutes to get seconds
+                const timerDuration = time * 60;
+                // Set time to count down to
+                const endTime = Date.now() + (timerDuration * 1000);
+                // initialize visible timer
+                document.getElementById("timer").innerText = time + ":00";
+            }
+
+            // Update the timer every second
+            var x = setInterval(function () {
+
+                // Display Result
+                document.getElementById("timer").innerText = time + ":" + (timerDuration % time);
+
+
+            }, 1000);
+
+        </script>
+    </article>
+
+
 </body>
+
 </html>
